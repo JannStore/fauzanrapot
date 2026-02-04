@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_fauzan.css') }}">
+    <title>Edit Nilai - Rapot Fauzan</title>
+</head>
+<body>
+    <div class="wadah_fauzan" style="max-width: 600px; margin: 40px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h2 style="border-bottom: 2px solid #ffc107; padding-bottom: 10px; margin-bottom: 10px;">Ubah Nilai</h2>
+        <p style="color: #666; margin-bottom: 25px;">Mengedit Data ID: <strong>{{ n.id_nilai }}</strong> (NIS: {{ n.nis }})</p>
+
+        <form method="POST">
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Nilai Tugas</label>
+                    <input type="number" name="nilai_tugas" value="{{ n.nilai_tugas }}" required min="0" max="100" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+                
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Nilai UTS</label>
+                    <input type="number" name="nilai_uts" value="{{ n.nilai_uts }}" required min="0" max="100" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+                
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Nilai UAS</label>
+                    <input type="number" name="nilai_uas" value="{{ n.nilai_uas }}" required min="0" max="100" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Deskripsi Kemajuan Belajar</label>
+                <textarea name="deskripsi" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; height: 100px; resize: vertical;">{{ n.deskripsi }}</textarea>
+            </div>
+
+            <div style="border-top: 1px solid #eee; pt-20px; display: flex; flex-direction: column; gap: 10px;">
+                <button type="submit" class="tombol_fauzan ubah" style="width: 100%; padding: 12px; font-size: 1.1em; background-color: #ffc107; color: #000; border: none; cursor: pointer;">Simpan Perubahan</button>
+                <a href="/" style="text-align: center; color: #6c757d; text-decoration: none; font-size: 0.9em; padding: 5px;">Batal & Kembali</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

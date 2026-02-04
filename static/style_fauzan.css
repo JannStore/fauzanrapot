@@ -1,0 +1,177 @@
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #e9ecef; 
+    padding: 20px; 
+    margin: 0;
+}
+
+
+.wadah_fauzan { 
+    max-width: 1100px; 
+    margin: auto; 
+    background: white; 
+    padding: 25px; 
+    border-radius: 8px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1), 0 2px 5px rgba(0,0,0,0.05); 
+    border-top: 10px solid #003366; 
+    position: relative;
+    overflow: hidden;
+
+    animation: munculFauzan 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.wadah_fauzan::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; 
+    width: 100%; height: 5px;
+    background: repeating-linear-gradient(
+        90deg, 
+        #ffc107 0%, #ffc107 10%, 
+        #003366 10%, #003366 20%
+    );
+    background-size: 20% 100%; 
+    animation: garisJalan 1.5s linear infinite;
+}
+
+
+.kepala_fauzan { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 3px double #003366; 
+    margin-bottom: 25px; 
+    padding-bottom: 10px;
+}
+
+.kepala_fauzan h1 {
+    color: #003366;
+    margin: 0;
+}
+
+.filter_fauzan {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #dee2e6;
+}
+
+.filter_fauzan form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+
+.wadah_tabel_scroll {
+    overflow-x: auto;
+    width: 100%;
+    border-radius: 5px;
+}
+
+.tabel_fauzan { 
+    width: 100%; 
+    border-collapse: collapse; 
+    background: #fff;
+    font-size: 14px;
+}
+
+.tabel_fauzan th, .tabel_fauzan td { 
+    border: 1px solid #dee2e6; 
+    padding: 14px; 
+    text-align: center; 
+}
+
+.tabel_fauzan th { 
+    background: #003366; 
+    color: white; 
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+}
+
+.tabel_fauzan tr:hover {
+    background-color: #f1f4f9;
+    transition: 0.3s;
+}
+
+
+.tombol_fauzan { 
+    padding: 8px 16px; 
+    border-radius: 20px; 
+    color: white !important; 
+    text-decoration: none; 
+    font-size: 13px;
+    font-weight: bold; 
+    display: inline-block; 
+    cursor: pointer; 
+    border: none; 
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    text-align: center;
+}
+
+.tombol_fauzan:active { transform: scale(0.95); }
+.tombol_fauzan:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.2); opacity: 0.9; }
+
+.tambah { background: #1a73e8; }
+.ubah   { background: #f4b400; }
+.hapus  { background: #d93025; }
+.cetak  { background: #28a745; }
+.batal  { background: #6c757d; }
+
+
+.tebal_fauzan { font-weight: bold; color: #003366; }
+
+input, select, textarea { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 10px 0; 
+    display: block; 
+    box-sizing: border-box; 
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #003366;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,51,102,0.2);
+}
+
+label { font-weight: bold; margin-top: 15px; display: block; color: #333; }
+
+
+.alert_fauzan {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+
+.box_cetak_fauzan {
+    text-align: center;
+    padding: 50px 20px;
+    animation: munculFauzan 0.5s ease-out;
+}
+
+.ikon_pdf {
+    font-size: 60px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+
+@keyframes garisJalan {
+    from { background-position: 0 0; }
+    to { background-position: 20% 0; }
+}
+
+@keyframes munculFauzan {
+    from { opacity: 0; transform: scale(0.9) translateY(30px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}

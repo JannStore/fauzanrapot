@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_fauzan.css') }}">
+    <title>Tambah Nilai - Rapot Fauzan</title>
+</head>
+<body>
+    <div class="wadah_fauzan" style="max-width: 600px; margin: 40px auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h2 style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">Input Nilai Baru</h2>
+
+        <form method="POST">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Pilih Siswa</label>
+                <select name="nis" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                    <option value="" disabled selected>-- Pilih Siswa --</option>
+                    {% for s in siswa %}
+                    <option value="{{ s.nis }}">{{ s.nama }} ({{ s.nis }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Mata Pelajaran</label>
+                <select name="id_mapel" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                    <option value="" disabled selected>-- Pilih Mapel --</option>
+                    {% for m in mapel %}
+                    <option value="{{ m.id_mapel }}">{{ m.nama_mapel }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Semester</label>
+                    <select name="semester" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="1">1 (Ganjil)</option>
+                        <option value="2">2 (Genap)</option>
+                    </select>
+                </div>
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Tahun Ajaran</label>
+                    <select name="tahun_ajaran" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                        <option value="2024/2025">2024/2025</option>
+                        <option value="2025/2026">2025/2026</option>
+                        <option value="2026/2027">2026/2027</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">Tugas</label>
+                    <input type="number" name="nilai_tugas" required min="0" max="100" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">UTS</label>
+                    <input type="number" name="nilai_uts" required min="0" max="100" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="display: block; font-weight: bold; margin-bottom: 5px;">UAS</label>
+                    <input type="number" name="nilai_uas" required min="0" max="100" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Deskripsi</label>
+                <textarea name="deskripsi" required placeholder="Keterangan pencapaian siswa..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; height: 80px;"></textarea>
+            </div>
+
+            <button type="submit" class="tombol_fauzan tambah" style="width: 100%; padding: 12px; font-size: 1.1em;">Simpan Data Nilai</button>
+            <a href="/" style="display: block; text-align: center; margin-top: 15px; color: #dc3545; text-decoration: none; font-weight: bold;">← Batal & Kembali</a>
+        </form>
+    </div>
+</body>
+</html>
